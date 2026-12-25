@@ -1,0 +1,238 @@
+/* ==========================================================================
+   COXON — Continuous Center-Expanding Square Pillars (#pillars-zoom)
+   Exact kinetic match to the reference screen recording:
+   - Warm champagne-pewter blurred full-bleed backdrop
+   - Sticky borderless square frame on the left where Image 2 & Image 3
+     smoothly grow outward from the exact center via scrubbed clip-path
+   - Naturally scrolling 100svh chapters on the right with char color wave
+   ========================================================================== */
+
+.pz-ref-section {
+  position: relative;
+  background: #2f2a27;
+  isolation: isolate;
+}
+
+/* Sticky full-bleed blurred background spans all 3 scrolling chapters */
+.pz-ref-bg-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pz-ref-bg-layer {
+  position: absolute;
+  inset: -6%;
+}
+
+.pz-ref-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.46) saturate(0.68);
+  transform: scale(1.1);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.pz-ref-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 34% 50%, rgba(55, 49, 45, 0.14) 0%, rgba(28, 24, 22, 0.62) 100%),
+    linear-gradient(to bottom, rgba(16, 14, 13, 0.42) 0%, transparent 18%, transparent 82%, rgba(10, 9, 9, 0.56) 100%);
+}
+
+/* Subtle bottom scroll progress line */
+.pz-ref-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+.pz-ref-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Two-Column Grid: Left Sticky Square | Right Naturally Scrolling Copy */
+.pz-ref-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 6.5rem);
+  gap: clamp(2rem, 6vw, 6.5rem);
+}
+
+.pz-ref-left {
+  position: relative;
+}
+
+.pz-ref-left-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--header-h) * 0.4);
+}
+
+/* Borderless square stage holding 3 concentric expanding image layers */
+.pz-ref-frame {
+  position: relative;
+  width: min(465px, 38vw, 65svh);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #231f1d;
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.42);
+}
+
+.pz-ref-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.pz-ref-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+#pz-layer-0 {
+  z-index: 1;
+  clip-path: inset(0% 0% 0% 0%);
+}
+#pz-layer-1 {
+  z-index: 2;
+  clip-path: inset(50% 50% 50% 50%);
+}
+#pz-layer-2 {
+  z-index: 3;
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+/* Right Column: 3 full-height flowing chapters */
+.pz-ref-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.pz-ref-chapter {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: clamp(5rem, 12vh, 8rem);
+  max-width: 410px;
+}
+
+.pz-ref-index {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #f4f3ef;
+  margin-bottom: 1.35rem;
+}
+.pz-ref-index span {
+  color: rgba(244, 243, 239, 0.42);
+}
+
+.pz-ref-title {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 5.1vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+  color: #f4f3ef;
+  margin-bottom: 1.25rem;
+}
+
+.pz-ref-chapter p {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(244, 243, 239, 0.78);
+  margin-bottom: 2.15rem;
+}
+
+.pz-ref-chapter .ref-glint-btn {
+  margin-top: 0;
+  background: rgba(26, 22, 20, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+/* Responsive Mobile & Tablet Layout */
+@media (max-width: 960px) {
+  .pz-ref-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-inline: var(--pad-x);
+  }
+  .pz-ref-left {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 4;
+    padding-block: 1.15rem 0.65rem;
+  }
+  .pz-ref-left-sticky {
+    position: relative;
+    height: auto;
+    padding-top: 0;
+  }
+  .pz-ref-frame {
+    width: min(300px, 72vw, 38svh);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+  }
+  .pz-ref-chapter {
+    min-height: 62svh;
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+    padding-block: 2.5rem 3.5rem;
+    justify-content: flex-start;
+  }
+  .pz-ref-title {
+    font-size: clamp(2.2rem, 9vw, 3.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pz-layer-1,
+  #pz-layer-2 {
+    clip-path: inset(0% 0% 0% 0%) !important;
+  }
+  .pz-ref-left-sticky,
+  .pz-ref-bg-sticky {
+    position: relative;
+    height: auto;
+    margin-bottom: 0;
+  }
+}

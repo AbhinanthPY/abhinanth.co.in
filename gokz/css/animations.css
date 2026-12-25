@@ -1,0 +1,127 @@
+/* ==========================================================================
+   COXON — Animations & Motion States
+   ========================================================================== */
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+/* Clip-path image reveal initial state (animated by GSAP ScrollTrigger) */
+.js-ready [data-clip-reveal] {
+  clip-path: inset(12% 0% 0% 0%);
+  opacity: 0.001;
+  will-change: clip-path, opacity;
+}
+
+/* Generic editorial reveal initial state */
+.js-ready [data-reveal] {
+  opacity: 0.001;
+  transform: translate3d(0, 28px, 0);
+  will-change: transform, opacity;
+}
+
+/* Hero initial hidden states prior to JS entrance timeline */
+.js-ready .hero-eyebrow,
+.js-ready .hero-sub {
+  opacity: 0;
+}
+
+.js-ready .hero-headline .split-word {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(8px);
+}
+
+.js-ready .statement-title .split-word {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.84);
+  transform-origin: 50% 70%;
+  filter: blur(6px);
+}
+
+/* Modal / Drawer transitions */
+.modal-panel,
+.nav-drawer-panel {
+  animation: panelFadeIn 0.42s var(--ease-out-expo) both;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Magnetic transform smoothing handled by GSAP quickTo */
+.magnetic {
+  will-change: transform;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-cue-dot,
+  .modal-panel,
+  .nav-drawer-panel {
+    animation: none !important;
+  }
+
+  .js-ready [data-clip-reveal],
+  .js-ready [data-reveal],
+  .js-ready .hero-eyebrow,
+  .js-ready .hero-sub,
+  .js-ready .hero-headline .split-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .hero-track {
+    height: auto !important;
+  }
+
+  .hero-stage {
+    position: relative !important;
+    height: 100svh !important;
+  }
+
+  .statement-overlay {
+    position: relative;
+    padding-block: 5rem;
+    background: var(--bg);
+  }
+  .statement-kicker,
+  .statement-note,
+  .statement-actions,
+  .js-ready .statement-title .split-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: auto !important;
+  }
+  .trail-layer,
+  .cursor-pill {
+    display: none !important;
+  }
+}
