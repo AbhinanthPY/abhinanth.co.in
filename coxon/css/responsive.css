@@ -1,0 +1,228 @@
+/* ==========================================================================
+   COXON — Dedicated Responsive Layouts
+   Targets: 1920px, 1440px, MacBook (1280px), Tablet (768–1024px),
+            iPhone & Android mobile (360–480px)
+   ========================================================================== */
+
+/* Ultra-wide Desktop (1920px+) */
+@media (min-width: 1720px) {
+  :root {
+    --container: 1560px;
+  }
+
+  .hero-headline {
+    font-size: 7.4rem;
+  }
+
+  .statement-title {
+    font-size: 6rem;
+  }
+
+  .trail-item {
+    width: 280px;
+  }
+}
+
+/* Standard Desktop (1440px) */
+@media (max-width: 1440px) {
+  .hero-headline {
+    font-size: clamp(3rem, 6.2vw, 5.8rem);
+  }
+}
+
+/* MacBook / Compact Laptop (1280px) */
+@media (max-width: 1280px) {
+  .craft-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-copy {
+    padding-top: clamp(5.2rem, 11vh, 7.6rem);
+  }
+}
+
+/* Tablet Landscape (<= 1024px) */
+@media (max-width: 1024px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .manifesto-grid,
+  .workshop-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .study-row,
+  .study-row--reverse {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .study-row--reverse .study-media,
+  .study-row--reverse .study-info {
+    order: unset;
+  }
+
+  .pillars-grid,
+  .process-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .studies-intro,
+  .comparison-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .nav-drawer-body {
+    grid-template-columns: 1fr;
+  }
+  .drawer-preview-col {
+    display: none;
+  }
+}
+
+/* Tablet Portrait / Coarse Pointer Touch Devices */
+@media (hover: none), (pointer: coarse) {
+  .cursor-pill,
+  .trail-layer {
+    display: none !important;
+  }
+
+  .note-desktop {
+    display: none;
+  }
+  .note-mobile {
+    display: inline;
+  }
+
+  .archive-strip {
+    display: block;
+  }
+}
+
+/* Tablet Portrait (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --pad-x: 1.25rem;
+  }
+
+  .hero-track {
+    height: 440vh;
+  }
+
+  /* Keep the yellow GOKZON Polo dead-center on vertical screens */
+  .hero-poster,
+  .hero-canvas,
+  .hero-video {
+    object-position: 50% 50%;
+  }
+
+  .hero-copy {
+    padding-top: clamp(5.2rem, 13vh, 7.5rem);
+  }
+
+  .hero-headline {
+    font-size: clamp(2.55rem, 10.5vw, 4.1rem);
+    line-height: 0.99;
+  }
+
+  .hero-sub {
+    font-size: 0.88rem;
+    max-width: 22rem;
+  }
+
+  .hero-bottom-caption {
+    bottom: max(2.5rem, env(safe-area-inset-bottom));
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .statement-inner {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .statement-title {
+    font-size: clamp(2.15rem, 9.2vw, 3.4rem);
+  }
+
+  .hero-hud {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.5rem;
+  }
+  .hud-center {
+    display: none;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* iPhone / Android Compact Mobile (<= 430px) */
+@media (max-width: 430px) {
+  .brand-logo {
+    height: 24px;
+  }
+  .brand-word {
+    letter-spacing: 0.24em;
+    font-size: 0.78rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.25rem, 10.8vw, 3rem);
+  }
+
+  .statement-title {
+    font-size: clamp(1.9rem, 8.8vw, 2.5rem);
+  }
+
+  .statement-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .statement-actions .btn-primary,
+  .statement-actions .btn-outline {
+    width: 100%;
+  }
+
+  .compare-badge {
+    font-size: 0.54rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .compare-handle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .study-top {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .manifesto-meta {
+    grid-template-columns: 1fr;
+  }
+}
