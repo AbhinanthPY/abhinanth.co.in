@@ -1,0 +1,79 @@
+/* COXON — scroll-linked optical reel gallery.
+   Native vertical scrolling drives horizontal travel. */
+.lens-section {
+  position: relative;
+  width: 100%;
+  background: #f6f2ec;
+  color: #181412;
+}
+.lens-stage {
+  position: relative;
+  width: 100%;
+  background: inherit;
+  isolation: isolate;
+}
+.lens-fallback {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(24px, 5vw, 64px);
+}
+.lens-fallback-card {
+  position: relative;
+  aspect-ratio: 9/16;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #141210;
+}
+.lens-fallback-card img,
+.lens-fallback-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lens-fallback-card video {
+  position: absolute;
+  inset: 0;
+}
+.lens-fallback-card video[hidden] { display: none !important; }
+.lens-canvas { display: none; }
+
+/* Sticky viewport inside a finite scroll track. Scrolling remains native. */
+.lens-section.is-scroll-gallery {
+  height: calc(100svh + var(--lens-travel, 280svh));
+}
+.is-scroll-gallery .lens-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.is-scroll-gallery .lens-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+}
+.is-scroll-gallery .lens-fallback-card {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: var(--lens-card-width, 240px);
+  height: var(--lens-card-height, 426px);
+  aspect-ratio: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.lens-section.is-webgl .lens-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+.lens-section.is-webgl .lens-fallback {
+  opacity: 0;
+  pointer-events: none;
+}

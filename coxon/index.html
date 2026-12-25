@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040405" />
+  <meta name="description" content="COXON — Automotive craft, stance, wheels, aero and detailing studio in Palode, Thiruvananthapuram." />
+  <title>COXON — Automotive Studio, Palode</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preload" as="image" href="assets/images/hero-poster.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/editorial.css" />
+  <link rel="stylesheet" href="css/pillars-ref.css" />
+  <link rel="stylesheet" href="css/lens-gallery.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="is-loading">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <img src="assets/icons/coxon-mark.svg" alt="" width="28" height="28" />
+        <span>COXON</span>
+      </div>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>PALODE · THIRUVANANTHAPURAM</span>
+        <span id="preloader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom Cursor Indicator (desktop fine pointer only) -->
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true">
+    <span class="cursor-pill-label" id="cursor-pill-label"></span>
+  </div>
+
+  <!-- Minimal Fixed Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="COXON Home">
+      <img src="assets/icons/coxon-mark.svg" alt="" class="brand-mark" width="24" height="24" />
+      <span class="brand-word">COXON</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#hero-film" class="nav-link">Film</a>
+      <a href="#orbit-showcase" class="nav-link">Collection</a>
+      <a href="#approach" class="nav-link">Approach</a>
+      <a href="#services-sticky" class="nav-link">Services</a>
+      <a href="shop/" class="nav-link">Shop</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="nav-cta magnetic" data-open-enquire aria-haspopup="dialog">
+        <span>Enquire</span>
+      </button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <span class="menu-toggle-text">Menu</span>
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Editorial Navigation Drawer -->
+  <div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="nav-drawer-backdrop" data-close-menu></div>
+    <div class="nav-drawer-panel">
+      <div class="nav-drawer-top">
+        <span class="mono-label">INDEX · COXON STUDIO</span>
+        <button type="button" class="drawer-close" data-close-menu aria-label="Close menu">Close</button>
+      </div>
+
+      <div class="nav-drawer-body">
+        <ul class="drawer-links" role="list">
+          <li>
+            <a href="#hero-film" class="drawer-link" data-preview="assets/images/hero-poster.webp" data-close-menu>
+              <span class="drawer-idx">01</span>
+              <span class="drawer-title">The Film</span>
+            </a>
+          </li>
+          <li>
+            <a href="#orbit-showcase" class="drawer-link" data-preview="assets/images/orbit-wheel.webp" data-close-menu>
+              <span class="drawer-idx">02</span>
+              <span class="drawer-title">Collection</span>
+            </a>
+          </li>
+          <li>
+            <a href="#approach" class="drawer-link" data-preview="assets/images/ed-approach.webp" data-close-menu>
+              <span class="drawer-idx">03</span>
+              <span class="drawer-title">Our Approach</span>
+            </a>
+          </li>
+          <li>
+            <a href="#services-sticky" class="drawer-link" data-preview="assets/images/red.webp" data-close-menu>
+              <span class="drawer-idx">04</span>
+              <span class="drawer-title">Services</span>
+            </a>
+          </li>
+          <li>
+            <a href="shop/" class="drawer-link" data-preview="assets/images/orbit-wheel.webp">
+              <span class="drawer-idx">05</span>
+              <span class="drawer-title">Shop</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="drawer-preview-col" aria-hidden="true">
+          <div class="drawer-preview-frame">
+            <img id="drawer-preview-img" src="assets/images/hero-poster.webp" alt="" />
+          </div>
+          <div class="drawer-meta">
+            <div>
+              <span class="mono-label">LOCATION</span>
+              <p>Palode, Thiruvananthapuram</p>
+            </div>
+            <div>
+              <span class="mono-label">LOCAL TIME</span>
+              <p data-palode-time>—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-drawer-foot">
+        <button type="button" class="btn-primary magnetic" data-close-menu data-open-enquire>
+          <span>Prepare a Workshop Enquiry</span>
+        </button>
+        <span class="mono-label">GOKZON POLO · BMW · S1000RR</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <div id="top"></div>
+
+    <!-- ============================================================
+         SECTION 01 — PINNED CINEMATIC HERO + VIDEO SCRUB +
+         INTERIOR REVEAL + BLACKOUT + INTERACTIVE IMAGE TRAIL
+         ============================================================ -->
+    <section class="hero-film" id="hero-film" aria-label="COXON cinematic showcase">
+      <div class="hero-track" id="hero-track">
+        <div class="hero-stage" id="hero-stage">
+
+          <!-- Immediate Poster Fallback (zero black/white flash before frames ready) -->
+          <img
+            src="assets/images/hero-poster.webp"
+            srcset="assets/images/hero-poster-mobile.webp 960w, assets/images/hero-poster.webp 1920w"
+            sizes="100vw"
+            alt="Black and purple BMW sedan, yellow GOKZON Volkswagen Polo and BMW S1000RR lined up in the dark studio"
+            class="hero-poster"
+            id="hero-poster"
+            decoding="sync"
+            fetchpriority="high"
+          />
+
+          <!-- Primary Scroll-Scrubbed Canvas Renderer (progressive WebP sequence from 1224.mp4) -->
+          <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+          <!-- Original Video Element (preserved 1224.mp4, used as fallback / reduced-motion static source) -->
+          <video
+            class="hero-video"
+            id="hero-video"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            poster="assets/images/hero-poster.webp"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <source src="assets/videos/1224.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Atmospheric Edge Vignette & Ground Integration -->
+          <div class="hero-vignette" aria-hidden="true"></div>
+          <div class="hero-grain" aria-hidden="true"></div>
+
+          <!-- Seamless Blackout Veil (coordinates video fade-out to obsidian statement canvas) -->
+          <div class="cabin-veil" id="cabin-veil" aria-hidden="true"></div>
+
+          <!-- Interactive Cursor Image Trail Layer (lives behind readable statement during blackout) -->
+          <div class="trail-layer" id="trail-layer" aria-hidden="true"></div>
+
+          <!-- STAGE A: Opening Editorial Headline (HTML overlay, never baked into video) -->
+          <div class="hero-copy" id="hero-copy">
+            <h1 class="hero-headline" id="hero-headline" data-split-words>
+              <span class="headline-line">Built With</span>
+              <span class="headline-line">Quiet Conviction</span>
+            </h1>
+            <p class="hero-bottom-caption" id="hero-bottom-caption">Crafted for the road. Defined by detail.</p>
+          </div>
+
+          <!-- STAGE F -> G: Second Brand Statement (reveals over visible Polo front seats, holds on black trail canvas) -->
+          <div class="statement-overlay" id="statement-overlay">
+            <div class="statement-inner" id="statement-inner">
+              <h2 class="statement-title" id="statement-title" data-split-words>
+                <span class="statement-line">Every Line Earned.</span>
+                <span class="statement-line">Every Detail Considered.</span>
+              </h2>
+            </div>
+          </div>
+
+          <!-- Subtle Stage Telemetry & Scroll Indicator -->
+          <div class="hero-hud" id="hero-hud" aria-hidden="true">
+            <div class="hud-center" id="scroll-cue">
+              <span class="scroll-cue-text">SCROLL</span>
+              <span class="scroll-cue-line"><span class="scroll-cue-dot"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02 — MOBILE ARCHIVE STRIP + EDITORIAL PHILOSOPHY
+         ============================================================ -->
+    <section class="archive-strip" id="archive-strip" aria-label="COXON automotive archive preview">
+      <div class="archive-strip-head">
+        <span class="mono-label">ARCHIVE FRAMES</span>
+        <span class="mono-label">PALODE STUDIO</span>
+      </div>
+      <div class="archive-strip-track" id="archive-strip-track">
+        <figure class="archive-card"><img src="assets/images/scene-02.webp" alt="Front fender and headlamp study" loading="lazy" width="640" height="360" /></figure>
+        <figure class="archive-card"><img src="assets/images/carbon.webp" alt="Hand-fitted carbon splitter detail" loading="lazy" width="640" height="360" /></figure>
+        <figure class="archive-card"><img src="assets/images/red.webp" alt="Deep red coupe stance concept" loading="lazy" width="640" height="360" /></figure>
+        <figure class="archive-card"><img src="assets/images/scene-03.webp" alt="Cockpit gauges and brushed console study" loading="lazy" width="640" height="360" /></figure>
+        <figure class="archive-card"><img src="assets/images/trail.webp" alt="Short-wheelbase utility vehicle in monsoon mist" loading="lazy" width="640" height="360" /></figure>
+        <figure class="archive-card"><img src="assets/images/tail.webp" alt="Rear wing and full-width tail lamp close-up" loading="lazy" width="640" height="360" /></figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02 — ORBITAL STARBURST COLLECTION DIAL
+         (Pixel-faithful rotating starburst arc showcase + index overlay)
+         ============================================================ -->
+    <section class="orbit-section" id="orbit-showcase" aria-label="COXON Collection N° 01 orbital showcase">
+      <span id="philosophy" class="orbit-anchor" aria-hidden="true"></span>
+      <div class="orbit-track" id="orbit-track">
+        <div class="orbit-stage" id="orbit-stage">
+          <div class="orbit-grain" aria-hidden="true"></div>
+          <div class="orbit-top-bridge" aria-hidden="true"></div>
+
+          <!-- Corner Editorial Caption -->
+          <div class="orbit-topbar">
+            <div class="orbit-intro">
+              <span class="orbit-eyebrow">COLLECTION N&#176; 01</span>
+              <p class="orbit-caption">
+                Precision pieces<br />
+                shaped for stance <em>&amp; road.</em>
+              </p>
+              <span class="orbit-caption-rule" aria-hidden="true"></span>
+            </div>
+
+          </div>
+
+          <!-- Giant Rotating Starburst Seal SVG -->
+          <div class="orbit-dial-wrap" aria-hidden="true">
+            <div class="orbit-dial-rotator" id="orbit-dial-rotator"></div>
+          </div>
+
+          <!-- Floating Transparent Cutout Automotive Components -->
+          <div class="orbit-items-layer" id="orbit-items-layer"></div>
+
+          <!-- Centered Spotlight Title inside the Dial Crown -->
+          <div class="orbit-center-info">
+            <span class="orbit-item-num" id="orbit-item-num">N&#176; 01 / 06</span>
+            <div class="orbit-title-clip">
+              <h2 class="orbit-item-title" id="orbit-item-title">Mesh 18</h2>
+            </div>
+            <span class="orbit-item-sub" id="orbit-item-sub">FORGED &middot; STEP LIP</span>
+            <a class="orbit-explore" id="orbit-explore" href="shop/">Explore more items <span aria-hidden="true">↗</span></a>
+
+          </div>
+
+          <!-- Bottom-Right Studio Meta -->
+          <div class="orbit-corner-meta" aria-hidden="true">
+            <strong>PALODE &middot; KERALA</strong>
+          </div>
+
+          <!-- Zoom Portal Exit into Dark Editorial Sequence -->
+          <div class="orbit-portal-black" id="orbit-portal-black" aria-hidden="true"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02A — OUR APPROACH TO EVERY BUILD (Zoom Portal Target)
+         ============================================================ -->
+    <section class="approach-section" id="approach" aria-label="COXON approach to every build">
+      <div class="approach-bg" aria-hidden="true">
+        <img src="assets/images/ed-approach.webp" alt="" loading="lazy" width="1344" height="756" />
+      </div>
+      <div class="approach-inner">
+        <h2 class="approach-heading">
+          Our Approach<br />To Every Build
+        </h2>
+
+        <div class="approach-bottom">
+          <div class="marque-row" aria-label="Representative automotive platforms">
+            <span>Volkswagen</span>
+            <span>BMW</span>
+            <span>Porsche</span>
+            <span>Audi</span>
+            <span>Land Rover</span>
+          </div>
+
+          <div class="approach-copy-col">
+            <p class="body-copy-sm">
+              Every decision is intentional, every detail has purpose—shaped around how you drive, your roads in Kerala and the standard you want every line to hold.
+            </p>
+            <button type="button" class="btn-outline magnetic" data-open-enquire>
+              <span>Start Your Project</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02B — CONTINUOUS CENTER-ZOOM PILLARS (01/03 -> 03/03)
+         (Matches reference screen recording: pinned square expanding from center,
+          warm champagne-pewter blurred backdrop, scrolling right copy & char wave)
+         ============================================================ -->
+    <section class="pz-ref-section" id="pillars-zoom" aria-label="Three pillars of craft">
+      <!-- Sticky Full-Bleed Warm Blurred Background -->
+      <div class="pz-ref-bg-sticky" aria-hidden="true">
+        <div class="pz-ref-bg-layer">
+          <img class="pz-ref-bg-img is-active" id="pz-bg-0" src="assets/images/pz-identity.webp" alt="" loading="lazy" />
+          <img class="pz-ref-bg-img" id="pz-bg-1" src="assets/images/pz-insight.webp" alt="" loading="lazy" />
+          <img class="pz-ref-bg-img" id="pz-bg-2" src="assets/images/pz-cohesion.webp" alt="" loading="lazy" />
+        </div>
+        <div class="pz-ref-bg-vignette"></div>
+        <div class="pz-ref-progress" aria-hidden="true"><span id="pz-ref-progress-fill"></span></div>
+      </div>
+
+      <!-- Two-Column Layout: Sticky Left Growing Square + Scrolling Right Chapters -->
+      <div class="pz-ref-grid" id="pillars-zoom-track">
+        <div class="pz-ref-left">
+          <div class="pz-ref-left-sticky">
+            <div class="pz-ref-frame" id="pz-ref-frame">
+              <div class="pz-ref-layer" id="pz-layer-0">
+                <img src="assets/images/pz-identity.webp" alt="Brushed satin-silver aero mirror detail in soft champagne daylight" loading="lazy" width="1024" height="1024" />
+              </div>
+              <div class="pz-ref-layer" id="pz-layer-1">
+                <img src="assets/images/pz-insight.webp" alt="Craftsman hands aligning carbon-fiber side fender vent" loading="lazy" width="1024" height="1024" />
+              </div>
+              <div class="pz-ref-layer" id="pz-layer-2">
+                <img src="assets/images/pz-cohesion.webp" alt="Sculpted dry carbon rear arch with forged wheel and yellow caliper" loading="lazy" width="1024" height="1024" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pz-ref-right">
+          <article class="pz-ref-chapter" data-pz-chapter="0">
+            <span class="pz-ref-index">01 <span>/ 03</span></span>
+            <h2 class="pz-ref-title" data-pz-wave>Identity</h2>
+            <p>Every build begins with the person behind the wheel, shaped around your individual taste, driving habits, presence and quiet sense of identity on the road.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </article>
+
+          <article class="pz-ref-chapter" data-pz-chapter="1">
+            <span class="pz-ref-index">02 <span>/ 03</span></span>
+            <h2 class="pz-ref-title" data-pz-wave>Insight</h2>
+            <p>Exterior, interior and performance are brought together through a considered, detail-led approach, creating one complete and fully resolved vision.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </article>
+
+          <article class="pz-ref-chapter" data-pz-chapter="2">
+            <span class="pz-ref-index">03 <span>/ 03</span></span>
+            <h2 class="pz-ref-title" data-pz-wave>Cohesion</h2>
+            <p>Every modification is chosen with precision, ensuring each detail adds purpose, balance and distinction to the final bespoke automotive build.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02C — SPLIT TYPOGRAPHIC STATEMENT
+         (Pixel-faithful redesign matching the reference screen recording)
+         ============================================================ -->
+    <section class="statement-band" id="statement-band" aria-label="COXON craft statement">
+      <div class="statement-band-grid">
+        <div class="sb-copy">
+          <h2 class="sb-heading">
+            <span class="sb-line">A vehicle should say</span>
+            <span class="sb-line">something before it moves.</span>
+            <span class="sb-line">Every line, material,</span>
+            <span class="sb-line">and finish is <span class="sb-wave-word" data-char-wave>considered.</span></span>
+          </h2>
+          <p class="sb-desc">
+            Our services are shaped with intent, from exterior styling and interior refinement to performance upgrades, detailing and bespoke finishes; each detail sharpens the vehicle&rsquo;s character without overpowering it.
+          </p>
+          <button type="button" class="ref-glint-btn magnetic" data-open-enquire>
+            <span>Start Your Project</span>
+          </button>
+        </div>
+        <div class="sb-media-col">
+          <div class="sb-media-frame" id="sb-media-frame">
+            <img src="assets/images/wheel.webp" alt="Forged multi-spoke wheel and brake caliper macro" loading="lazy" width="830" height="464" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02D — 50/50 FULL-BLEED STICKY SPLIT SERVICES
+         ============================================================ -->
+    <section class="services-sticky" id="services-sticky" aria-label="COXON automotive services">
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Bodystyling</h2>
+            <p class="srv-desc">From aero styling to carbon details and exterior refinement, bodywork is designed to change the vehicle&rsquo;s presence without compromising its original character.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/red.webp" alt="Low wide stance coupe bodystyling study" loading="lazy" width="830" height="464" />
+        </div>
+      </article>
+
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Interior</h2>
+            <p class="srv-desc">Material, stitching, trim and finish are selected to create an interior that feels personal, tactile and composed. We turn the cabin into a space of identity, comfort and control.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/scene-03.webp" alt="Bespoke dark cockpit gauges and brushed metal trim" loading="lazy" width="1280" height="720" />
+        </div>
+      </article>
+
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Wheels</h2>
+            <p class="srv-desc">Bespoke wheel upgrades designed to enhance stance, proportion and road presence, with fitments selected to complement the vehicle&rsquo;s character and performance.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/bronze.webp" alt="Bronze six-spoke forged wheel concept study" loading="lazy" width="412" height="412" />
+        </div>
+      </article>
+
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Lighting</h2>
+            <p class="srv-desc">Lighting gives a vehicle its expression. From subtle tinting to signature illumination and refined visual details, we use light to sharpen character, presence and atmosphere.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/ed-lighting.webp" alt="Darkened projector LED headlamp close-up" loading="lazy" width="1344" height="756" />
+        </div>
+      </article>
+
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Exhaust</h2>
+            <p class="srv-desc">Exhaust upgrades are chosen for tone, response and presence. Not noise for the sake of noise, but a sound profile that gives the vehicle more character and depth.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Start Your Project</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/ed-exhaust.webp" alt="Dual brushed titanium exhaust tips in carbon diffuser" loading="lazy" width="1344" height="756" />
+        </div>
+      </article>
+
+      <article class="srv-row">
+        <div class="srv-left">
+          <div class="srv-left-sticky">
+            <span class="srv-kicker">SERVICE</span>
+            <h2 class="srv-title">Protection</h2>
+            <p class="srv-desc">Paint protection film solutions that preserve the finish of the vehicle while allowing for satin finishes, gloss protection and full visual transformation.</p>
+            <button type="button" class="ref-glint-btn magnetic" data-open-enquire><span>Explore Protection</span></button>
+          </div>
+        </div>
+        <div class="srv-right">
+          <img src="assets/images/ed-ppf.webp" alt="Craftsman applying gloss paint protection film" loading="lazy" width="1344" height="756" />
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02D-B — SCROLL-DRIVEN REEL GALLERY
+         Add a local MP4 path to data-reel-src to activate a reel.
+         The image remains its poster and playback fallback.
+         ============================================================ -->
+    <section class="lens-section" id="lens-showcase" aria-label="COXON reels">
+      <div class="lens-stage" id="lens-stage">
+        <canvas class="lens-canvas" id="lens-canvas" aria-hidden="true"></canvas>
+        <div class="lens-fallback">
+          <figure class="lens-fallback-card" data-reel-src=""><img src="assets/images/artist.webp" alt="Craftsman detailing metallic coupe paintwork" loading="lazy" /></figure>
+          <figure class="lens-fallback-card" data-reel-src=""><img src="assets/images/red-detail.webp" alt="Oxblood coupe stance study" loading="lazy" /></figure>
+          <figure class="lens-fallback-card" data-reel-src=""><img src="assets/images/trail-detail.webp" alt="Utility build in misty mountain terrain" loading="lazy" /></figure>
+          <figure class="lens-fallback-card" data-reel-src=""><img src="assets/images/ed-ppf.webp" alt="Gloss paint protection film application" loading="lazy" /></figure>
+          <figure class="lens-fallback-card" data-reel-src=""><img src="assets/images/scene-04.webp" alt="Machined shift control and cabin detail" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02E — "ORDINARY" / TOP-DOWN GLIDE / "ENDS HERE"
+         ============================================================ -->
+    <section class="ordinary-section" id="ordinary-ends" aria-label="Ordinary ends here">
+      <div class="ordinary-track" id="ordinary-track">
+        <div class="ordinary-stage">
+          <div class="ordinary-word-wrap">
+            <h2 class="ordinary-word" id="ordinary-word" data-char-wave>Ordinary</h2>
+          </div>
+
+          <div class="ordinary-car" id="ordinary-car" aria-hidden="true">
+            <img src="assets/images/ed-topdown.webp" alt="Overhead top-down yellow performance car in dark studio" loading="lazy" width="1344" height="756" />
+          </div>
+
+          <div class="ordinary-ends-copy" id="ordinary-ends-copy">
+            <h2>Ends Here</h2>
+            <p>Complete expressions of taste, intent and individuality—shaped through proportion, restraint and real presence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02F — FULL-BLEED SELECTED BUILDS & STUDIO LINEUP BANNERS
+         ============================================================ -->
+    <section class="banner-showcase" aria-label="Previous builds spotlight">
+      <div class="banner-showcase-bg" aria-hidden="true">
+        <img src="assets/images/tail.webp" alt="" loading="lazy" width="830" height="464" />
+      </div>
+      <div class="banner-showcase-content">
+        <span class="mono-label" style="color:var(--accent);">DESIGN CONCEPTS</span>
+        <h2>Selected Studies</h2>
+        <p>A curated look at stance, finish and visual direction—shaped by craft, character and the road ahead.</p>
+      </div>
+    </section>
+
+    <section class="banner-showcase" aria-label="Studio lineup showcase">
+      <div class="banner-showcase-bg" aria-hidden="true">
+        <img src="assets/images/hero-poster.webp" alt="" loading="lazy" width="1920" height="1080" />
+      </div>
+      <div class="banner-showcase-content">
+        <span class="mono-label" style="color:var(--accent);">PALODE STUDIO</span>
+        <h2>Ready To Refine</h2>
+        <p>From daily hatches to weekend coupés—bring your build brief for honest fitment and finish guidance.</p>
+        <button type="button" class="btn-primary magnetic" data-open-enquire><span>Start an Enquiry</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       HONEST WORKSHOP ENQUIRY BRIEF DRAWER (client-side brief copy)
+       ============================================================ -->
+  <div class="modal" id="enquire-modal" role="dialog" aria-modal="true" aria-labelledby="enquire-title" hidden>
+    <div class="modal-backdrop" data-close-enquire></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label">PALODE WORKSHOP</span>
+          <h2 id="enquire-title">Prepare Enquiry Brief</h2>
+        </div>
+        <button type="button" class="drawer-close" data-close-enquire aria-label="Close enquiry dialog">Close</button>
+      </div>
+      <form class="enquire-form" id="enquire-form">
+        <p class="body-copy-sm">
+          This standalone preview has no live booking backend. Fill in your details to generate a clean, copy-ready workshop brief for COXON.
+        </p>
+        <div class="field">
+          <label for="enq-vehicle">Vehicle make &amp; model</label>
+          <input id="enq-vehicle" name="vehicle" type="text" placeholder="e.g. Volkswagen Polo GT, BMW 3 Series" required />
+        </div>
+        <div class="field">
+          <label for="enq-focus">Area of interest</label>
+          <select id="enq-focus" name="focus">
+            <option value="Stance & Alloy Wheels">Stance &amp; Alloy Wheels</option>
+            <option value="Body Kit & Aero">Body Kit &amp; Aero</option>
+            <option value="Auxiliary Lighting">Auxiliary Lighting</option>
+            <option value="Detailing & Finish">Detailing &amp; Finish</option>
+            <option value="Complete Build Consultation">Complete Build Consultation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="enq-notes">Goals &amp; notes</label>
+          <textarea id="enq-notes" name="notes" rows="3" placeholder="Daily driving notes, wheel style, finish preferences..."></textarea>
+        </div>
+        <div class="enquire-actions">
+          <button type="submit" class="btn-primary magnetic">
+            <span>Generate Brief</span>
+          </button>
+        </div>
+        <div class="enquire-output" id="enquire-output" hidden>
+          <label for="enq-summary">Ready to share</label>
+          <textarea id="enq-summary" rows="5" readonly></textarea>
+          <button type="button" class="btn-outline" id="copy-brief-btn">
+            <span>Copy Brief</span>
+          </button>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vendor Scripts (100% local, zero CDN dependency) -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+
+  <!-- COXON V2 Scripts -->
+  <script src="js/image-trail.js" defer></script>
+  <script src="js/scroll-animation.js" defer></script>
+  <script src="js/orbit.js" defer></script>
+  <script src="js/editorial.js" defer></script>
+  <script src="js/lens-gallery.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "source": "assets/videos/1224.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration": 7.333,
+  "desktop": {
+    "count": 220,
+    "pattern": "assets/frames/desktop/f{index}.webp",
+    "pad": 3,
+    "width": 1280,
+    "height": 720,
+    "totalBytes": 8453764
+  },
+  "mobile": {
+    "count": 111,
+    "pattern": "assets/frames/mobile/m{index}.webp",
+    "pad": 3,
+    "width": 720,
+    "height": 405,
+    "totalBytes": 1602178
+  },
+  "stages": {
+    "lineup": [
+      0.0,
+      0.63
+    ],
+    "approach": [
+      0.63,
+      2.23
+    ],
+    "frontReveal": [
+      2.23,
+      3.5
+    ],
+    "windshield": [
+      3.5,
+      4.33
+    ],
+    "cabinEntry": [
+      4.33,
+      4.93
+    ],
+    "interior": [
+      4.93,
+      6.47
+    ],
+    "fadeOut": [
+      6.47,
+      7.333
+    ]
+  }
+}
