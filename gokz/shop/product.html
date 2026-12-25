@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Explore an automotive aftermarket part and enquire with Gokz Automotive.">
+  <title>Product Details | Gokz Automotive</title>
+  <link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+  <script src="catalogue.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body data-page="product">
+<a class="skip-link" href="#product-detail">Skip to product</a>
+<header class="shop-header">
+  <div class="header-inner product-header-inner">
+    <a class="brand" href="../" aria-label="Gokz Automotive home"><img src="../assets/icons/gokz-logo.webp" alt="Gokz Automotive" width="1000" height="320"></a>
+    <a href="./" class="back-header"><span data-icon="arrow-left"></span> Back to catalogue</a>
+    <nav class="header-links" aria-label="Main navigation"><a class="home-link" href="../">Studio</a><a class="shop-link" href="./">Shop</a><button type="button" class="contact-button" data-whatsapp-general><span data-icon="chat"></span><span>WhatsApp</span><span class="contact-arrow" data-icon="arrow-up"></span></button></nav>
+  </div>
+</header>
+<main id="product-detail" class="product-detail" aria-live="polite">
+  <div id="detail-mount"></div>
+  <noscript><div class="empty-state"><p>Please enable JavaScript to view product details.</p><a href="./">Back to catalogue</a></div></noscript>
+</main>
+<footer class="shop-footer"><a class="brand" href="../" aria-label="Gokz Automotive home"><img src="../assets/icons/gokz-logo.webp" alt="Gokz Automotive" width="1000" height="320"></a><p>Automotive Studio · Palode, Kerala</p><a href="./">Back to catalogue <span data-icon="arrow-right"></span></a></footer>
+<dialog id="enquiry-dialog" class="enquiry-dialog" aria-labelledby="enquiry-title">
+  <div class="dialog-head"><h2 id="enquiry-title">Product enquiry</h2><button type="button" class="close-dialog" aria-label="Close">×</button></div>
+  <p class="dialog-explanation">This item's WhatsApp catalogue link hasn't been added yet. You can copy the enquiry message for now.</p>
+  <label for="enquiry-message" class="sr-only">Enquiry message</label><textarea id="enquiry-message" readonly rows="4"></textarea>
+  <button class="primary-button copy-enquiry" type="button">Copy enquiry message</button>
+  <p class="copy-status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

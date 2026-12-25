@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Explore Gokz Automotive's aftermarket catalogue: alloy wheels, lighting, car audio, interior and exterior upgrades.">
+  <title>Shop | Gokz Automotive</title>
+  <link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+  <script src="catalogue.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body data-page="catalogue">
+<div class="shop-progress" aria-hidden="true"><div class="shop-progress-bar" id="shop-progress-bar"></div></div>
+<a class="skip-link" href="#catalogue">Skip to products</a>
+<header class="shop-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="Gokz Automotive home"><img src="../assets/icons/gokz-logo.webp" alt="Gokz Automotive" width="1000" height="320"></a>
+    <form id="search-form" class="search" role="search">
+      <label class="sr-only" for="search-input">Search products</label>
+      <span class="search-icon" data-icon="search"></span>
+      <input type="search" id="search-input" name="q" placeholder="Search wheels, lights, audio & more" autocomplete="off">
+      <button type="button" id="clear-search" class="clear-search" aria-label="Clear search" hidden>×</button>
+      <button class="search-submit" type="submit" aria-label="Search">Search</button>
+    </form>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="home-link" href="../">Studio</a>
+      <a class="shop-link" href="./" aria-current="page">Shop</a>
+      <button type="button" class="contact-button" data-whatsapp-general><span data-icon="chat"></span><span>WhatsApp</span><span class="contact-arrow" data-icon="arrow-up"></span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="shop-hero" aria-labelledby="hero-heading">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">GOKZ AUTOMOTIVE STORE &middot; PALODE, KERALA</p>
+      <h1 id="hero-heading">Upgrade your <em>drive.</em></h1>
+      <p>Considered aftermarket parts curated for stance, lighting, audio and finish.</p>
+      <a href="#catalogue" class="primary-button hero-button">Explore parts <span data-icon="arrow-right"></span></a>
+    </div>
+  </section>
+  <nav class="category-rail" id="category-rail" aria-label="Shop by category"></nav>
+  <section class="catalogue section-shell" id="catalogue" aria-labelledby="catalogue-title">
+    <div class="section-head">
+      <h2 id="catalogue-title">Discover parts<span class="heading-dot">.</span></h2>
+    </div>
+    <div class="catalogue-tools">
+      <div class="filter-tabs" id="filter-tabs" role="group" aria-label="Filter products"></div>
+      <div class="sort-area">
+        <span id="results-count" class="results-count" aria-live="polite"></span>
+        <label class="sort-control"><span class="sr-only">Sort products</span><select id="sort-select"><option value="featured">Featured</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select><span data-icon="chevron"></span></label>
+      </div>
+    </div>
+    <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    <div id="empty-state" class="empty-state" hidden>
+      <span data-icon="search"></span><h3>No parts found</h3><p>Try a different phrase or browse another category.</p><button class="text-button" id="reset-filters">View all parts <span data-icon="arrow-right"></span></button>
+    </div>
+    <noscript><p class="empty-state">Please enable JavaScript to browse the catalogue.</p></noscript>
+  </section>
+  <section class="studio-callout">
+    <div class="callout-image" aria-hidden="true"></div>
+    <div class="callout-content"><p class="eyebrow">PALODE · THIRUVANANTHAPURAM</p><h2>Not sure what fits?</h2><p>Tell the studio about your vehicle. We'll help you find the right direction.</p><button class="primary-button" data-whatsapp-general><span data-icon="chat"></span> Ask Gokz <span data-icon="arrow-up"></span></button></div>
+  </section>
+</main>
+<footer class="shop-footer">
+  <a class="brand" href="../" aria-label="Gokz Automotive home"><img src="../assets/icons/gokz-logo.webp" alt="Gokz Automotive" width="1000" height="320"></a>
+  <p>Automotive Studio · Palode, Kerala</p>
+  <a href="../">Back to studio <span data-icon="arrow-up"></span></a>
+</footer>
+<dialog id="enquiry-dialog" class="enquiry-dialog" aria-labelledby="enquiry-title">
+  <div class="dialog-head"><h2 id="enquiry-title">Product enquiry</h2><button type="button" class="close-dialog" aria-label="Close">×</button></div>
+  <p class="dialog-explanation">This item's WhatsApp catalogue link hasn't been added yet. You can copy the enquiry message for now.</p>
+  <label for="enquiry-message" class="sr-only">Enquiry message</label><textarea id="enquiry-message" readonly rows="4"></textarea>
+  <button class="primary-button copy-enquiry" type="button">Copy enquiry message</button>
+  <p class="copy-status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>
