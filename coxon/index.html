@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#040405" />
-  <meta name="description" content="COXON — Automotive craft, stance, wheels, aero and detailing studio in Palode, Thiruvananthapuram." />
-  <title>COXON — Automotive Studio, Palode</title>
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <meta name="description" content="Gokz Automotive — Automotive craft, stance, wheels, aero and detailing studio in Palode, Thiruvananthapuram." />
+  <title>Gokz Automotive — Automotive Studio, Palode</title>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="preload" as="image" href="assets/icons/gokz-logo.webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/images/hero-poster.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,18 +23,39 @@
 <body class="is-loading">
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
+  <!-- Preloader: Official Gokz Automotive Liquid-Fill Logo -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading Gokz Automotive">
     <div class="preloader-inner">
-      <div class="preloader-brand">
-        <img src="assets/icons/coxon-mark.svg" alt="" width="28" height="28" />
-        <span>COXON</span>
-      </div>
-      <div class="preloader-track">
-        <div class="preloader-bar" id="preloader-bar"></div>
+      <div class="preloader-logo-stage" aria-hidden="true">
+        <svg class="preloader-liquid-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320" width="1000" height="320" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <clipPath id="gokz-liquid-clip" clipPathUnits="userSpaceOnUse">
+              <path id="gokz-wave-path" d="M0 360 H1000 V360 H0 Z" />
+            </clipPath>
+          </defs>
+          <image
+            class="preloader-logo-ghost"
+            href="assets/icons/gokz-logo.webp"
+            xlink:href="assets/icons/gokz-logo.webp"
+            x="0" y="0" width="1000" height="320"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <image
+            class="preloader-logo-fill"
+            href="assets/icons/gokz-logo.webp"
+            xlink:href="assets/icons/gokz-logo.webp"
+            x="0" y="0" width="1000" height="320"
+            preserveAspectRatio="xMidYMid meet"
+            clip-path="url(#gokz-liquid-clip)"
+          />
+        </svg>
+        <div class="preloader-meniscus-mask">
+          <svg class="preloader-meniscus-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <path id="gokz-wave-sheen" d="M0 360 H1000 V360 H0 Z" fill="none" stroke="rgba(255, 255, 215, 0.72)" stroke-width="10" />
+          </svg>
+        </div>
       </div>
       <div class="preloader-meta">
-        <span>PALODE · THIRUVANANTHAPURAM</span>
         <span id="preloader-pct">0%</span>
       </div>
     </div>
@@ -51,9 +73,9 @@
 
   <!-- Minimal Fixed Navigation -->
   <header class="site-header" id="site-header">
-    <a href="#top" class="brand" aria-label="COXON Home">
-      <img src="assets/icons/coxon-mark.svg" alt="" class="brand-mark" width="24" height="24" />
-      <span class="brand-word">COXON</span>
+    <a href="#top" class="brand" aria-label="Gokz Automotive Home">
+      <img src="assets/icons/gokz-logo.webp" alt="Gokz Automotive" class="brand-logo brand-logo--on-dark" width="1000" height="320" />
+      <img src="assets/icons/gokz-logo-light.webp" alt="" aria-hidden="true" class="brand-logo brand-logo--on-light" width="1000" height="320" />
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">
@@ -83,7 +105,7 @@
     <div class="nav-drawer-backdrop" data-close-menu></div>
     <div class="nav-drawer-panel">
       <div class="nav-drawer-top">
-        <span class="mono-label">INDEX · COXON STUDIO</span>
+        <span class="mono-label">INDEX · GOKZ AUTOMOTIVE</span>
         <button type="button" class="drawer-close" data-close-menu aria-label="Close menu">Close</button>
       </div>
 
@@ -154,7 +176,7 @@
          SECTION 01 — PINNED CINEMATIC HERO + VIDEO SCRUB +
          INTERIOR REVEAL + BLACKOUT + INTERACTIVE IMAGE TRAIL
          ============================================================ -->
-    <section class="hero-film" id="hero-film" aria-label="COXON cinematic showcase">
+    <section class="hero-film" id="hero-film" aria-label="Gokz Automotive cinematic showcase">
       <div class="hero-track" id="hero-track">
         <div class="hero-stage" id="hero-stage">
 
@@ -231,7 +253,7 @@
     <!-- ============================================================
          SECTION 02 — MOBILE ARCHIVE STRIP + EDITORIAL PHILOSOPHY
          ============================================================ -->
-    <section class="archive-strip" id="archive-strip" aria-label="COXON automotive archive preview">
+    <section class="archive-strip" id="archive-strip" aria-label="Gokz Automotive archive preview">
       <div class="archive-strip-head">
         <span class="mono-label">ARCHIVE FRAMES</span>
         <span class="mono-label">PALODE STUDIO</span>
@@ -250,7 +272,7 @@
          SECTION 02 — ORBITAL STARBURST COLLECTION DIAL
          (Pixel-faithful rotating starburst arc showcase + index overlay)
          ============================================================ -->
-    <section class="orbit-section" id="orbit-showcase" aria-label="COXON Collection N° 01 orbital showcase">
+    <section class="orbit-section" id="orbit-showcase" aria-label="Gokz Automotive Collection N° 01 orbital showcase">
       <span id="philosophy" class="orbit-anchor" aria-hidden="true"></span>
       <div class="orbit-track" id="orbit-track">
         <div class="orbit-stage" id="orbit-stage">
@@ -304,7 +326,7 @@
     <!-- ============================================================
          SECTION 02A — OUR APPROACH TO EVERY BUILD (Zoom Portal Target)
          ============================================================ -->
-    <section class="approach-section" id="approach" aria-label="COXON approach to every build">
+    <section class="approach-section" id="approach" aria-label="Gokz Automotive approach to every build">
       <div class="approach-bg" aria-hidden="true">
         <img src="assets/images/ed-approach.webp" alt="" loading="lazy" width="1344" height="756" />
       </div>
@@ -398,7 +420,7 @@
          SECTION 02C — SPLIT TYPOGRAPHIC STATEMENT
          (Pixel-faithful redesign matching the reference screen recording)
          ============================================================ -->
-    <section class="statement-band" id="statement-band" aria-label="COXON craft statement">
+    <section class="statement-band" id="statement-band" aria-label="Gokz Automotive craft statement">
       <div class="statement-band-grid">
         <div class="sb-copy">
           <h2 class="sb-heading">
@@ -425,7 +447,7 @@
     <!-- ============================================================
          SECTION 02D — 50/50 FULL-BLEED STICKY SPLIT SERVICES
          ============================================================ -->
-    <section class="services-sticky" id="services-sticky" aria-label="COXON automotive services">
+    <section class="services-sticky" id="services-sticky" aria-label="Gokz Automotive services">
       <article class="srv-row">
         <div class="srv-left">
           <div class="srv-left-sticky">
@@ -516,7 +538,7 @@
          Add a local MP4 path to data-reel-src to activate a reel.
          The image remains its poster and playback fallback.
          ============================================================ -->
-    <section class="lens-section" id="lens-showcase" aria-label="COXON reels">
+    <section class="lens-section" id="lens-showcase" aria-label="Gokz Automotive reels">
       <div class="lens-stage" id="lens-stage">
         <canvas class="lens-canvas" id="lens-canvas" aria-hidden="true"></canvas>
         <div class="lens-fallback">
@@ -594,7 +616,7 @@
       </div>
       <form class="enquire-form" id="enquire-form">
         <p class="body-copy-sm">
-          This standalone preview has no live booking backend. Fill in your details to generate a clean, copy-ready workshop brief for COXON.
+          This standalone preview has no live booking backend. Fill in your details to generate a clean, copy-ready workshop brief for Gokz Automotive.
         </p>
         <div class="field">
           <label for="enq-vehicle">Vehicle make &amp; model</label>
@@ -636,7 +658,7 @@
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
 
-  <!-- COXON V2 Scripts -->
+  <!-- Gokz Automotive V2 Scripts -->
   <script src="js/image-trail.js" defer></script>
   <script src="js/scroll-animation.js" defer></script>
   <script src="js/orbit.js" defer></script>

@@ -1,8 +1,8 @@
-/* COXON — edit this single file to publish real catalogue items.
+/* Gokz Automotive — edit this single file to publish real catalogue items.
    Paste each product's WhatsApp Business share/product URL into whatsappUrl.
    The example items are presentation content, not confirmed inventory. */
-window.COXON_CATALOGUE = {
-  // Optional: general COXON WhatsApp Business catalogue or chat URL.
+window.GOKZ_CATALOGUE = {
+  // Optional: general Gokz Automotive WhatsApp Business catalogue or chat URL.
   whatsappUrl: '',
   categories: [
     { id: 'wheels', name: 'Alloy wheels', image: 'parts/forged-wheel.webp' },

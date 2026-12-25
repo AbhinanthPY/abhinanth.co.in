@@ -158,8 +158,12 @@ img, svg {
   line-height: 1;
 }
 .brand img {
-  width: 26px;
-  height: 26px;
+  display: block;
+  height: 30px;
+  width: auto;
+}
+.shop-footer .brand img {
+  height: 34px;
 }
 
 .shop-header {

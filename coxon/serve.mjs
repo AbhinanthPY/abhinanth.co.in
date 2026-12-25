@@ -87,5 +87,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`COXON V2 preview running at http://${HOST}:${PORT}/`);
+  console.log(`Gokz Automotive preview running at http://${HOST}:${PORT}/`);
 });

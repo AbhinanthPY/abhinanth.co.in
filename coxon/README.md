@@ -1,6 +1,6 @@
-# COXON — Cinematic Automotive Website V2
+# Gokz Automotive — Cinematic Automotive Website V2
 
-A standalone HTML5, CSS3, Vanilla JavaScript, GSAP 3.15.1, ScrollTrigger, and Lenis landing experience built for **COXON Automotive Studio** (Palode, Thiruvananthapuram).
+A standalone HTML5, CSS3, Vanilla JavaScript, GSAP 3.15.1, ScrollTrigger, and Lenis landing experience built for **Gokz Automotive** (Palode, Thiruvananthapuram).
 
 The previous project in `/Users/abhinanth/Desktop/websitework/gokz` was left completely untouched.
 

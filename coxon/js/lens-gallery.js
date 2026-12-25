@@ -163,7 +163,7 @@
         video.playsInline = video.loop = true;
         video.preload = 'none';
         video.poster = img.src;
-        video.setAttribute('aria-label', img.alt || 'COXON reel');
+        video.setAttribute('aria-label', img.alt || 'Gokz Automotive reel');
         video.dataset.src = src;
         video.hidden = true;
         node.appendChild(video);

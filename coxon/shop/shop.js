@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const data = window.COXON_CATALOGUE;
+  const data = window.GOKZ_CATALOGUE || window.COXON_CATALOGUE;
   if (!data || !Array.isArray(data.products)) return;
   const categories = data.categories || [];
   const products = data.products;
@@ -44,13 +44,13 @@
   function showEnquiry(product, trigger) {
     if (!dialog) return;
     lastFocus = trigger || document.activeElement;
-    $('#enquiry-title', dialog).textContent = product ? product.name : 'Contact COXON';
+    $('#enquiry-title', dialog).textContent = product ? product.name : 'Contact Gokz Automotive';
     $('.dialog-explanation', dialog).textContent = product
       ? "This product’s WhatsApp catalogue link hasn’t been added yet. You can copy the enquiry message for now."
-      : "The COXON WhatsApp Business link hasn’t been added yet. You can copy the enquiry message for now.";
+      : "The Gokz Automotive WhatsApp Business link hasn’t been added yet. You can copy the enquiry message for now.";
     $('#enquiry-message', dialog).value = product
-      ? 'Hi COXON, I’d like more details about the ' + product.name + '. Please share availability, price and fitment options for my vehicle.'
-      : 'Hi COXON, I’d like help finding aftermarket parts for my vehicle.';
+      ? 'Hi Gokz Automotive, I’d like more details about the ' + product.name + '. Please share availability, price and fitment options for my vehicle.'
+      : 'Hi Gokz Automotive, I’d like help finding aftermarket parts for my vehicle.';
     $('.copy-status', dialog).textContent = '';
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open','');
   }
@@ -201,10 +201,10 @@
     if (!mount) return;
     const p = products.find(item => item.id === query.get('id'));
     if (!p) {
-      mount.innerHTML = '<section class="section-shell empty-state"><h1>Product not found</h1><p>Explore the rest of the COXON collection.</p><a class="primary-button" href="./">Back to catalogue</a></section>';
+      mount.innerHTML = '<section class="section-shell empty-state"><h1>Product not found</h1><p>Explore the rest of the Gokz Automotive collection.</p><a class="primary-button" href="./">Back to catalogue</a></section>';
       return;
     }
-    document.title = p.name + ' | COXON';
+    document.title = p.name + ' | Gokz Automotive';
     const src = esc(image(p.image));
     const category = esc(categoryName(p.category));
     const back = esc(catalogueURL());

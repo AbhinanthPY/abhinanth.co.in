@@ -206,7 +206,7 @@
       const notes = document.getElementById('enq-notes').value.trim();
 
       const text = [
-        'COXON Automotive Studio — Palode Enquiry Brief',
+        'Gokz Automotive — Palode Enquiry Brief',
         'Vehicle: ' + vehicle,
         'Focus: ' + focus,
         notes ? 'Notes: ' + notes : 'Notes: Fitment and finish consultation'
@@ -270,23 +270,165 @@
     observer.observe(showcase);
   }
 
-  function boot() {
+  function createLiquidPreloader() {
     const preloader = document.getElementById('preloader');
-    const preloaderBar = document.getElementById('preloader-bar');
-    const preloaderPct = document.getElementById('preloader-pct');
+    const wavePath = document.getElementById('gokz-wave-path');
+    const waveSheen = document.getElementById('gokz-wave-sheen');
+    const pctEl = document.getElementById('preloader-pct');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const SVG_W = 1000;
+    const SVG_H = 320;
+    const SAMPLES = 24;
+
+    let targetPct = 0;
+    let currentPct = 0;
+    let heroReady = false;
     let done = false;
-    function dismissPreloader() {
-      if (done) return;
-      done = true;
-      if (preloaderBar) preloaderBar.style.transform = 'scaleX(1)';
-      if (preloaderPct) preloaderPct.textContent = '100%';
-      document.body.classList.remove('is-loading');
-      if (preloader) preloader.classList.add('is-done');
+    let rafId = 0;
+    let startTime = 0;
+    let safetyTimer = 0;
+    let settleTimer = 0;
+    let lastDisplayedPct = -1;
+
+    function buildWavePaths(progress, elapsedSec) {
+      // Base waterline travels from just below bottom edge (338) to above top edge (-22)
+      const p = Math.max(0, Math.min(1, progress));
+      const baseY = 338 - p * 360;
+      // Amplitude tapers cleanly to 0 at 0% and 100% so edges never clip awkwardly
+      const envelope = Math.sin(p * Math.PI);
+      const amp = reduced ? 0 : (14 * Math.max(0.28, envelope));
+      const phase1 = elapsedSec * 4.2;
+      const phase2 = elapsedSec * -2.8;
+
+      let crest = '';
+      for (let i = 0; i <= SAMPLES; i++) {
+        const x = (i / SAMPLES) * SVG_W;
+        const nx = (i / SAMPLES) * Math.PI * 2;
+        const y = baseY
+          + Math.sin(nx * 1.65 + phase1) * amp
+          + Math.cos(nx * 3.1 + phase2) * (amp * 0.34);
+        crest += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      }
+      return {
+        fill: crest + 'L1000 360 L0 360 Z',
+        sheen: crest.trim()
+      };
     }
 
-    // Hard safety cap so slow networks never trap the user
-    const safetyTimer = setTimeout(dismissPreloader, 1250);
+    function applyFrame(pct, elapsedSec) {
+      const paths = buildWavePaths(pct / 100, elapsedSec);
+      if (wavePath) wavePath.setAttribute('d', paths.fill);
+      if (waveSheen) waveSheen.setAttribute('d', paths.sheen);
+      const rounded = Math.round(pct);
+      if (pctEl && rounded !== lastDisplayedPct) {
+        lastDisplayedPct = rounded;
+        pctEl.textContent = rounded + '%';
+      }
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(safetyTimer);
+      stopLoop();
+      targetPct = 100;
+      currentPct = 100;
+      applyFrame(100, 0);
+      if (preloader) {
+        preloader.classList.add('is-filled');
+        preloader.setAttribute('aria-label', 'Gokz Automotive ready');
+        // Force a style flush so the final full-logo frame paints cleanly before fade
+        void preloader.offsetWidth;
+        preloader.classList.add('is-done');
+        preloader.addEventListener('transitionend', (e) => {
+          if (e.target === preloader && e.propertyName === 'opacity') {
+            preloader.classList.add('is-settled');
+            clearTimeout(settleTimer);
+          }
+        }, { once: true });
+        settleTimer = setTimeout(() => {
+          preloader.classList.add('is-settled');
+        }, 1050);
+      }
+      document.body.classList.remove('is-loading');
+    }
+
+    function tick(now) {
+      if (done) return;
+      if (!startTime) startTime = now;
+      const elapsedSec = (now - startTime) * 0.001;
+
+      const delta = targetPct - currentPct;
+      if (Math.abs(delta) < 0.35) {
+        currentPct = targetPct;
+      } else {
+        // Liquid-smooth catchup to real loading progress (no artificial delay)
+        const rate = heroReady ? 0.24 : 0.16;
+        currentPct += delta * rate;
+      }
+
+      applyFrame(currentPct, elapsedSec);
+
+      if (heroReady && currentPct >= 99.4) {
+        finish();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function setProgress(pct) {
+      if (done) return;
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      if (clamped > targetPct) targetPct = clamped;
+    }
+
+    function markReady() {
+      heroReady = true;
+      setProgress(100);
+    }
+
+    // Track actual logo image readiness to show honest initial progress immediately
+    const logoPreload = new Image();
+    logoPreload.onload = () => {
+      if (!done && targetPct < 8) setProgress(8);
+    };
+    logoPreload.onerror = () => {
+      if (!done && targetPct < 8) setProgress(8);
+    };
+    logoPreload.src = 'assets/icons/gokz-logo.webp';
+
+    // Window load safety signal in case frame loader finishes faster or errors out
+    window.addEventListener('load', () => {
+      if (!done && !heroReady && targetPct < 92) setProgress(92);
+    }, { once: true });
+
+    // Hard safety fallback so slow or broken networks can never trap the user
+    safetyTimer = setTimeout(() => {
+      markReady();
+      finish();
+    }, 4500);
+
+    if (!preloader) {
+      document.body.classList.remove('is-loading');
+      return { setProgress: () => {}, markReady: () => {}, finish: () => {} };
+    }
+
+    applyFrame(0, 0);
+    rafId = requestAnimationFrame(tick);
+
+    return { setProgress, markReady, finish };
+  }
+
+  function boot() {
+    const preloader = createLiquidPreloader();
 
     const lenis = initSmoothScroll();
     window.lenis = lenis;
@@ -304,19 +446,12 @@
     if (window.CoxonScroll) {
       window.CoxonScroll.init({
         trail,
-        onPreloadProgress: (pct) => {
-          if (done) return;
-          if (preloaderBar) preloaderBar.style.transform = 'scaleX(' + (pct / 100).toFixed(3) + ')';
-          if (preloaderPct) preloaderPct.textContent = pct + '%';
-        },
-        onHeroReady: () => {
-          clearTimeout(safetyTimer);
-          setTimeout(dismissPreloader, 120);
-        }
+        onPreloadProgress: (pct) => preloader.setProgress(pct),
+        onHeroReady: () => preloader.markReady()
       });
     } else {
-      clearTimeout(safetyTimer);
-      dismissPreloader();
+      preloader.markReady();
+      preloader.finish();
     }
 
   }

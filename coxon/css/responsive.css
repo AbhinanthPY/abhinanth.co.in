@@ -177,6 +177,9 @@
 
 /* iPhone / Android Compact Mobile (<= 430px) */
 @media (max-width: 430px) {
+  .brand-logo {
+    height: 24px;
+  }
   .brand-word {
     letter-spacing: 0.24em;
     font-size: 0.78rem;

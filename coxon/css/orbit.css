@@ -350,6 +350,12 @@
   width: 24px;
   height: 24px;
 }
+.site-header:is(.is-on-light, .is-lens-light) .brand-logo--on-dark {
+  opacity: 0;
+}
+.site-header:is(.is-on-light, .is-lens-light) .brand-logo--on-light {
+  opacity: 1;
+}
 .site-header:is(.is-on-light, .is-lens-light) .brand-mark {
   filter: invert(1) hue-rotate(180deg) contrast(1.15);
 }

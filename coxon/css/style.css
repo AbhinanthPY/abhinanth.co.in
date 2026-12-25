@@ -214,59 +214,108 @@ ul, ol {
   font-size: 0.76rem;
 }
 
-/* Preloader */
+/* Preloader — Official Gokz Automotive Liquid-Fill Loading Screen */
 .preloader {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 9000;
   display: grid;
   place-items: center;
-  background: var(--bg);
-  transition: opacity 0.65s var(--ease-out-expo), visibility 0.65s ease;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #000000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.85s var(--ease-out-expo), visibility 0.85s ease;
+  will-change: opacity;
+  contain: layout style paint;
 }
 .preloader.is-done {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
+.preloader.is-settled {
+  display: none;
+}
 .preloader-inner {
-  width: min(320px, 82vw);
+  width: min(500px, 84vw);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-}
-.preloader-brand {
-  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.38em;
-  color: var(--ink);
+  gap: 1.5rem;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.85s var(--ease-out-expo), opacity 0.65s var(--ease-out-expo);
+  will-change: transform, opacity;
 }
-.preloader-track {
+.preloader.is-done .preloader-inner {
+  transform: translate3d(0, -10px, 0) scale(1.035);
+  opacity: 0;
+}
+.preloader-logo-stage {
+  position: relative;
   width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  aspect-ratio: 1000 / 320;
+}
+.preloader-liquid-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
-.preloader-bar {
-  height: 100%;
+.preloader-logo-ghost {
+  opacity: 0.14;
+  filter: grayscale(1) brightness(0.9);
+}
+.preloader-logo-fill {
+  opacity: 1;
+}
+.preloader-meniscus-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url('../assets/icons/gokz-logo.webp');
+  mask-image: url('../assets/icons/gokz-logo.webp');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.preloader-meniscus-svg {
+  display: block;
   width: 100%;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.25s linear;
+  height: 100%;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+.preloader.is-filled .preloader-meniscus-svg {
+  opacity: 0;
 }
 .preloader-meta {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
+  font-size: clamp(0.64rem, 1.4vw, 0.74rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  color: rgba(255, 255, 255, 0.56);
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader-inner {
+    transition-duration: 0.3s;
+  }
+  .preloader-meniscus-svg {
+    display: none;
+  }
 }
 
 /* Top Scroll Progress Hairline */
@@ -338,9 +387,21 @@ ul, ol {
 }
 
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+}
+.brand-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+  transition: opacity 0.35s ease;
+}
+.brand-logo--on-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 .brand-mark {
   width: 24px;
